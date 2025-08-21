@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Herramienta de Juan — Microsite</title>
+  <meta name="description" content="Microsite gratuito con una herramienta simple hecha en HTML/CSS/JS puro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10;/* dark */
+      --card:#111319;
+      --soft:#161925;
+      --text:#e8eefc;
+      --muted:#9aa3b2;
+      --accent:#7dd3fc; /* sky-300 */
+      --accent-2:#a78bfa; /* violet-400 */
+      --ok:#22c55e;
+      --warn:#f59e0b;
+    }
+    @media (prefers-color-scheme: light){
+      :root{--bg:#f7f8fb;--card:#ffffff;--soft:#eef1f7;--text:#0b1220;--muted:#5b6576}
+      body{background:linear-gradient(180deg,#f7f8fb, #eef1f7)}
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; color:var(--text);
+      background: radial-gradient(1000px 600px at 10% -10%, rgba(125,211,252,.15), transparent 60%),
+                  radial-gradient(1000px 600px at 90% 10%, rgba(167,139,250,.12), transparent 60%),
+                  var(--bg);
+    }
+    header{
+      padding: 48px 20px 16px; text-align:center;
+    }
+    .badge{display:inline-block; padding:.4rem .7rem; border-radius:999px; background:rgba(125,211,252,.15); border:1px solid rgba(125,211,252,.35); color:var(--accent); font-weight:600; font-size:.8rem; letter-spacing:.2px}
+    h1{font-size: clamp(28px, 4vw, 48px); margin:14px 0 6px; line-height:1.1}
+    .lead{color:var(--muted); max-width:820px; margin:0 auto}
+    .container{max-width:960px; margin:24px auto 80px; padding:0 20px}
+    .grid{display:grid; gap:18px; grid-template-columns:1fr}
+    @media (min-width:880px){.grid{grid-template-columns:2fr 1fr}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)); border:1px solid rgba(255,255,255,.08); backdrop-filter:saturate(120%) blur(6px); border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,.25);}
+    .card > .inner{padding:18px}
+    .card h2{margin:6px 0 10px; font-size: clamp(18px, 2.6vw, 24px)}
+    label{display:block; font-weight:600; margin:8px 0}
+    textarea, input[type="text"]{width:100%; padding:14px 14px; background:var(--soft); color:var(--text); border:1px solid rgba(255,255,255,.08); border-radius:14px; outline:none}
+    textarea{min-height:140px; resize:vertical}
+    .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .btn{appearance:none; border:none; border-radius:14px; padding:12px 16px; font-weight:700; cursor:pointer; background:linear-gradient(90deg, var(--accent), var(--accent-2)); color:#0b0c10}
+    .btn.secondary{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.15)}
+    .muted{color:var(--muted); font-size:.9rem}
+    .stats{display:flex; gap:16px; flex-wrap:wrap; margin-top:8px}
+    .stat{padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); font-size:.85rem}
+    .result{margin-top:14px; padding:14px; background:var(--soft); border-radius:14px; border:1px dashed rgba(255,255,255,.15); white-space:pre-wrap}
+    .ok{color:var(--ok)}.warn{color:var(--warn)}
+
+    footer{max-width:960px; margin:32px auto 60px; padding:0 20px; color:var(--muted); font-size:.9rem}
+    .credit{opacity:.9}
+    .links a{color:var(--accent); text-decoration:none; font-weight:600}
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge">Microsite • Gratis • HTML + JS</span>
+    <h1>Herramienta de Juan</h1>
+    <p class="lead">Un microsite ligero y rápido para publicar una herramienta simple sin servidores ni bases de datos. Todo corre en el navegador.
+    </p>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <!-- Herramienta principal -->
+      <article class="card" aria-labelledby="titulo-herramienta">
+        <div class="inner">
+          <h2 id="titulo-herramienta">Analizador de Títulos (ejemplo)</h2>
+          <p class="muted">Pega un titular o frase corta y te doy métricas rápidas (caracteres, palabras, mayúsculas/!/, números) y sugerencias básicas. Puedes renombrar/editar esta herramienta a lo que necesites.</p>
+
+          <label for="input">Tu texto</label>
+          <textarea id="input" placeholder="Escribe aquí…">El mejor café del mundo en 2 minutos</textarea>
+
+          <div class="row" style="margin-top:10px">
+            <button class="btn" id="analizar">Analizar</button>
+            <button class="btn secondary" id="limpiar">Limpiar</button>
+            <span class="muted" id="estado">Listo.</span>
+          </div>
+
+          <div class="stats" id="stats" aria-live="polite" aria-atomic="true"></div>
+          <div class="result" id="sugerencias" hidden></div>
+        </div>
+      </article>
+
+      <!-- Lateral / info -->
+      <aside class="card">
+        <div class="inner">
+          <h2>Sobre este microsite</h2>
+          <ul>
+            <li>100% estático: un solo <code>index.html</code>.</li>
+            <li>Se hospeda gratis en GitHub Pages, Netlify o Vercel.</li>
+            <li>Accesible y responsive por defecto.</li>
+            <li>Edita el texto, colores o lógica en este archivo.</li>
+          </ul>
+          <h3 style="margin-top:18px">Cómo personalizar</h3>
+          <ol>
+            <li>Cambia el título <code>Herramienta de Juan</code> y los textos del header.</li>
+            <li>Renombra <em>Analizador de Títulos</em> y reemplaza la lógica JS por tu herramienta.</li>
+            <li>Publica el archivo como <strong>index.html</strong> en tu hosting gratuito favorito.</li>
+          </ol>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="credit">Hecho con ♥ por Juan. Código en un solo archivo, listo para subir.</div>
+    <div class="links">¿Ayuda? Abre el archivo y edítalo en tu editor favorito.</div>
+  </footer>
+
+  <script>
+    const $ = (sel)=>document.querySelector(sel);
+    const $$ = (sel)=>Array.from(document.querySelectorAll(sel));
+
+    const input = $('#input');
+    const stats = $('#stats');
+    const sugerencias = $('#sugerencias');
+    const estado = $('#estado');
+
+    function analizarTexto(text){
+      const chars = [...text];
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const excls = (text.match(/!/g)||[]).length;
+      const numbers = (text.match(/[0-9]/g)||[]).length;
+      const upper = (text.match(/[A-ZÁÉÍÓÚÜÑ]/g)||[]).length;
+      const letters = (text.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g)||[]).length;
+      const upperRatio = letters ? Math.round((upper/letters)*100) : 0;
+
+      // reglas simples de copy
+      const hints = [];
+      if(chars.length > 60) hints.push('Acorta: intenta < 60 caracteres para titular web.');
+      if(words > 12) hints.push('Frases más cortas suelen rendir mejor: < 12 palabras.');
+      if(excls > 1) hints.push('Evita múltiples signos de exclamación.');
+      if(upperRatio > 35) hints.push('Demasiadas MAYÚSCULAS pueden parecer grito.');
+      if(numbers > 0) hints.push('Los números llaman la atención, bien.');
+      if(!/[a-záéíóúñ]/i.test(text)) hints.push('Añade palabras ☺');
+
+      // variaciones básicas (no-AI) determinísticas
+      const base = text.trim();
+      const cap = base.charAt(0).toUpperCase() + base.slice(1);
+      const colon = base.replace(/\s+-\s+|\s+–\s+|:\s*/,': ');
+      const withNum = base.replace(/(\b(en|en\s+\d+)\b)?$/i, ' en 3 pasos');
+      const question = base.endsWith('?') ? base : base.replace(/\.?$/,'?');
+
+      const variations = [cap, colon, withNum, question].filter(Boolean);
+
+      return { chars: chars.length, words, excls, numbers, upperRatio, hints, variations };
+    }
+
+    function renderStats(r){
+      stats.innerHTML = '';
+      const items = [
+        ['Caracteres', r.chars],
+        ['Palabras', r.words],
+        ['Exclamaciones', r.excls],
+        ['Dígitos', r.numbers],
+        ['% MAYÚSCULAS', r.upperRatio + '%']
+      ];
+      for(const [k,v] of items){
+        const el = document.createElement('div');
+        el.className = 'stat';
+        el.textContent = `${k}: ${v}`;
+        stats.appendChild(el);
+      }
+    }
+
+    function renderSugerencias(r){
+      const lines = [];
+      if(r.hints.length){
+        lines.push('Sugerencias:');
+        for(const h of r.hints){ lines.push('• ' + h); }
+      } else {
+        lines.push('¡Se ve bien! Sin observaciones clave.');
+      }
+      if(r.variations.length){
+        lines.push('\nVariaciones rápidas:');
+        for(const v of r.variations){ lines.push('– ' + v); }
+      }
+      sugerencias.textContent = lines.join('\n');
+      sugerencias.hidden = false;
+    }
+
+    function go(){
+      const text = input.value || '';
+      const r = analizarTexto(text);
+      renderStats(r);
+      renderSugerencias(r);
+      estado.textContent = 'Analizado ✓';
+    }
+
+    $('#analizar').addEventListener('click', go);
+    $('#limpiar').addEventListener('click', ()=>{ input.value=''; stats.innerHTML=''; sugerencias.hidden=true; estado.textContent='Listo.' });
+
+    // primer render
+    go();
+  </script>
+</body>
+</html>
